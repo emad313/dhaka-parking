@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	body {
+		@apply bg-gray-50 text-slate-900;
+		font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	}
+	a { @apply text-cyan-600 hover:text-cyan-700 }
+}
+
+/* Keep custom marker and popup styles (Tailwind utilities will be used in components) */
+.parking-marker { width:36px; height:42px; display:flex; align-items:flex-end; justify-content:center; pointer-events:auto }
+.parking-marker .pin { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#042029; font-weight:700; box-shadow:0 6px 18px rgba(2,6,23,0.35); transform: translateY(-6px); border:4px solid rgba(255,255,255,0.9) }
+.parking-marker.paid .pin { background: linear-gradient(180deg,#ff8a7a,#e44a3c); color:#fff }
+.parking-marker.free .pin { background: linear-gradient(180deg,#8ef6c6,#10b981); color:#042029 }
+.parking-marker .pin span { font-size:14px }
+.parking-marker::after { content:''; width:0; height:0; border-left:8px solid transparent; border-right:8px solid transparent; border-top:10px solid rgba(0,0,0,0.08); transform:translateY(-2px); display:block }
+.parking-div-icon { background: transparent }
+
+/* popup */
+.leaflet-popup-content-wrapper.parking-popup, .parking-popup { background:#fff; border-radius:12px; box-shadow: 0 10px 30px rgba(2,6,23,0.22); padding:10px; }
+.parking-popup .popup-header { display:flex; gap:10px; align-items:center; margin-bottom:8px }
+.parking-popup .popup-thumb { width:88px; height:64px; object-fit:cover; border-radius:8px; flex-shrink:0; box-shadow:0 6px 18px rgba(2,6,23,0.12) }
+.parking-popup .popup-info { display:flex; flex-direction:column; gap:4px; }
+.parking-popup .popup-title { font-size:15px; font-weight:800; color:#0f172a }
+.parking-popup .meta { font-size:12px; color:#6b7280 }
+.parking-popup .address { font-size:13px; color:#111 }
+.parking-popup .desc { font-size:13px; color:#374151; margin-top:6px }
+.parking-popup .comments { margin-top:8px; font-size:13px; max-height:120px; overflow:auto; padding-top:6px }
+.parking-popup .comment-item { padding:6px 0; border-bottom:1px dashed #f1f5f9 }
+.parking-popup .add-comment { display:flex; gap:8px; margin-top:8px }
+.parking-popup .add-comment input { flex:1; padding:8px; border-radius:8px; border:1px solid #e6e9ef }
+.parking-popup .add-comment button { padding:8px 12px; border-radius:8px; background:#06b6d4; color:#042029; border:none; cursor:pointer; font-weight:700 }
+.parking-popup .popup-info .meta { color:#475569 }
+.parking-popup .popup-info .address { color:#334155 }
+
+/* marker tweaks */
+.parking-marker { width:44px; height:54px; display:flex; align-items:flex-end; justify-content:center; pointer-events:auto }
+.parking-marker .pin { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#042029; font-weight:700; box-shadow:0 8px 22px rgba(2,6,23,0.28); transform: translateY(-8px); border:5px solid rgba(255,255,255,0.95) }
+.parking-marker.paid .pin { background: linear-gradient(180deg,#ff8a7a,#e44a3c); color:#fff }
+.parking-marker.free .pin { background: linear-gradient(180deg,#8ef6c6,#10b981); color:#042029 }
+.parking-marker .pin .pin-label { font-size:13px; letter-spacing:0.6px }
+.parking-marker::after { content:''; width:0; height:0; border-left:10px solid transparent; border-right:10px solid transparent; border-top:12px solid rgba(0,0,0,0.08); transform:translateY(-2px); display:block }
+.parking-div-icon { background: transparent }
+
+.parking-div-icon .parking-marker { transition: transform 160ms cubic-bezier(.2,.9,.3,1), box-shadow 160ms cubic-bezier(.2,.9,.3,1) }
+.parking-div-icon .parking-marker:hover { transform: translateY(-6px) scale(1.06); }
+
+/* small hover/interaction */
+.parking-div-icon .parking-marker { transition: transform 140ms ease, box-shadow 140ms ease }
+.parking-div-icon .parking-marker:hover { transform: translateY(-4px) scale(1.06); }
+
+/* layout helpers */
+.map-full { height: calc(100vh - 284px); }
+
+/* Hero visuals */
+.hero { height:220px; display:flex; align-items:center; justify-content:center; background: linear-gradient(0deg, rgba(0,0,0,0.36), rgba(0,0,0,0.36)), url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1600&q=80'); background-size:cover; background-position: center 30%; }
+.hero .inner { text-align:center; width:100%; max-width:1200px; padding:28px; }
+.hero .inner h1 { text-shadow: 0 6px 18px rgba(3,7,18,0.45) }
+.btn-cta { background: linear-gradient(90deg,#06b6d4,#0891b2); color:#042029; padding:10px 14px; border-radius:12px; font-weight:800; box-shadow: 0 8px 24px rgba(6,182,212,0.14); border: none; transition: transform 160ms ease, box-shadow 160ms ease }
+.btn-cta:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(6,182,212,0.18) }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+	.hero { height:260px; background-position: center 38%; }
+	.map-full { height: calc(100vh - 360px); }
+	.statsbar { padding: 10px; transform: translateX(-50%); left:50% !important }
+	.parking-popup { max-width: 280px }
+}
+
+
